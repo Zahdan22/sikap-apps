@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -215,7 +214,7 @@ private fun CheckInForm(state: AttendanceUiState, onPhoto: (Uri?) -> Unit, onSub
             }
         }
         Box(
-            Modifier.fillMaxWidth().aspectRatio(4f / 3f).clip(RoundedCornerShape(16.dp)).background(CreamDim.copy(alpha = 0.5f)),
+            Modifier.fillMaxWidth().height(240.dp).clip(RoundedCornerShape(16.dp)).background(CreamDim.copy(alpha = 0.5f)),
             contentAlignment = Alignment.Center,
         ) {
             if (state.selectedPhoto != null) {
@@ -307,4 +306,17 @@ private fun AttendanceItem(
             }
         }
     }
+}
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true, backgroundColor = 0xFFF5EEE0)
+@Composable
+private fun AttendanceItemPreview() = id.ac.ub.sikap.ui.theme.SikapTheme {
+    AttendanceItem(
+        record = AttendanceRecord(
+            id = 1, userId = "u1", status = AttendanceUiState.STATUS_IN,
+            recordedAt = "2026-11-26T08:01:00+07:00", note = "Shift pagi",
+            employee = id.ac.ub.sikap.data.model.ProfileName("Budi Santoso"),
+        ),
+        photoUrl = null, showName = true, canDelete = true, onPhotoClick = {}, onDelete = {},
+    )
 }

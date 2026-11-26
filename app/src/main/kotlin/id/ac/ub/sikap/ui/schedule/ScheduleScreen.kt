@@ -268,3 +268,15 @@ private fun ScheduleFormSheet(
         }
     }
 }
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true, backgroundColor = 0xFFF5EEE0)
+@Composable
+private fun ScheduleItemPreview() = id.ac.ub.sikap.ui.theme.SikapTheme {
+    ScheduleItem(
+        schedule = WorkSchedule(
+            id = 1, employeeId = "u1", workDate = "2026-11-27", startTime = "08:00:00", endTime = "16:00:00",
+            note = "Kasir pagi", employee = id.ac.ub.sikap.data.model.ProfileName("Budi Santoso"),
+        ),
+        isManager = true, onEdit = {}, onDelete = {},
+    )
+}

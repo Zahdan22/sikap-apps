@@ -202,3 +202,16 @@ private fun OvertimeFormSheet(isSaving: Boolean, onDismiss: () -> Unit, onSubmit
         }
     }
 }
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true, backgroundColor = 0xFFF5EEE0)
+@Composable
+private fun OvertimeItemPreview() = id.ac.ub.sikap.ui.theme.SikapTheme {
+    OvertimeItem(
+        request = OvertimeRequest(
+            id = 1, userId = "u1", overtimeDate = "2026-11-26", hours = 2.5, reason = "Stok opname akhir bulan",
+            status = RequestStatus.PENDING, createdAt = "2026-11-26T19:21:00+07:00",
+            employee = id.ac.ub.sikap.data.model.ProfileName("Budi Santoso"),
+        ),
+        isManager = true, isMine = false, onReview = {}, onCancel = {},
+    )
+}

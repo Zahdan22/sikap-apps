@@ -181,3 +181,16 @@ private fun LeaveFormSheet(isSaving: Boolean, onDismiss: () -> Unit, onSubmit: (
         }
     }
 }
+
+@androidx.compose.ui.tooling.preview.Preview(showBackground = true, backgroundColor = 0xFFF5EEE0)
+@Composable
+private fun LeaveItemPreview() = id.ac.ub.sikap.ui.theme.SikapTheme {
+    LeaveItem(
+        request = LeaveRequest(
+            id = 1, userId = "u1", leaveDate = "2026-11-27", leaveType = "sakit", reason = "Demam dan perlu istirahat",
+            status = RequestStatus.PENDING, createdAt = "2026-11-26T19:20:00+07:00",
+            employee = id.ac.ub.sikap.data.model.ProfileName("Budi Santoso"),
+        ),
+        isManager = true, isMine = false, onReview = {}, onCancel = {},
+    )
+}
