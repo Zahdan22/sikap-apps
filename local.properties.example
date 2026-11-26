@@ -1,0 +1,5 @@
+# Salin berkas ini menjadi local.properties, lalu isi dengan kredensial project Supabase PAM yang baru.
+# Gunakan Publishable key / anon key, JANGAN gunakan service_role key.
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_OR_ANON_KEY
+
